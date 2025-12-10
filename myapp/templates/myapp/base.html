@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<nav class="shadow-lg">
+    <div class=" flex flex-wrap justify-between items-center mx-auto px-4 py-0.5 ">
+        <a href="" class = "flex items-centre">
+            <img class = "h-12 mr-2"src="https://cdn2.iconfinder.com/data/icons/vivid/48/home-512.png" alt="Home Icon">
+            <span class = "self-center text-lg font-semibold whitespace-nowrap dark:text-black">
+                Digital Marketplace
+            </span>
+        </a>
+        <div class="flex items-center">
+            <a href="" class = "mr-6 text-lg font-medium text-gray-500 ">Dashboard</a>
+            <a href="" class = "mr-6 text-lg font-medium text-gray-500">Sales</a>
+            <a href="" class = "mr-6 text-lg font-medium text-gray-500">Order</a>
+            <a href="/create_new_product/" class = "mr-6 text-lg font-medium text-gray-500">Create Products</a>
+            <a href="" class = "mr-6 text-lg font-medium text-gray-500">My Purchase</a>
+            <a href="{% url 'logout' %}" class = "mr-6 text-lg font-medium text-gray-500 p-2 hover:bg-red-700 hover:text-white">Logout</a>
+
+        </div>
+    </div>
+</nav>
+<body>
+    
+    {% block body %}
+    
+    {% endblock %}
+</body>
+</html>

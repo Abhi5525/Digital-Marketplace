@@ -1,0 +1,217 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="w-1/2 m-20">
+<div class="font-bold bg-gradient-primary text-white " >
+    <h2 class="h4 mb-0 text-center"><i class="fas fa-cube me-2"></i>Add New Product</h2>
+</div>
+    <form action="" method="POST" enctype="multipart/form-data" class="shadow-lg p-10" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-4">
+            <label for="name" class="form-label">Product Name</label>
+            <div class="border rounded appearance-none py-2 px-2 mr-10">
+                {{ product_form.name }}
+
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="description" class="form-label">Description</label>
+            <div class="border rounded appearance-none py-2 px-2 mr-10">
+
+                {{ product_form.description }}
+
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="price" class="form-label">Price</label>
+            <div class="border rounded appearance-none py-2 px-2 mr-10">
+
+                <span class="input-group-text bg-light">Rs</span>
+                {{ product_form.price }}
+
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="file" class="form-label">Product Image</label>
+            <div class="border rounded appearance-none py-2 px-2 mr-10">
+
+                {{ product_form.file }}
+
+            </div>
+        </div>
+
+        <div class="bg-green-500 text-white px-4 py-2 mt-5">
+            <button type="submit" >
+                 Add Product
+            </button>
+
+        </div>
+    </form>
+</div>
+
+
+<style>
+    .card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: #ffffff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        padding: 1.5rem;
+        border-bottom: none;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a4a4a;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 10px;
+        padding: 0.75rem 1.25rem;
+        border: 2px solid #e9ecef;
+        background-color: #f8fafc;
+        color: #495057;
+        transition: all 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+        background-color: #ffffff;
+    }
+
+    .form-control::placeholder {
+        color: #adb5bd;
+        opacity: 1;
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .input-group-text {
+        background-color: #f1f3f5;
+        border: 2px solid #e9ecef;
+        color: #495057;
+        border-right: none;
+    }
+
+    .input-group .form-control {
+        border-left: none;
+    }
+
+    .btn-primary {
+        background-color: #4e73df;
+        border-color: #4e73df;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #2e59d9;
+        border-color: #2e59d9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-outline-secondary {
+        transition: all 0.3s;
+    }
+
+    .btn-outline-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-text {
+        color: #6c757d;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    .invalid-feedback {
+        font-size: 0.85rem;
+    }
+
+    .was-validated .form-control:invalid,
+    .was-validated .form-control.is-invalid {
+        border-color: #dc3545;
+        background-image: none;
+    }
+
+    .was-validated .form-control:valid,
+    .was-validated .form-control.is-valid {
+        border-color: #28a745;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+        margin-bottom: 1rem;
+    }
+
+    .file-upload-wrapper input[type="file"] {
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .file-upload-wrapper .form-control {
+        pointer-events: none;
+        background-color: #f8fafc;
+        border: 2px dashed #e9ecef;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .file-upload-wrapper:hover .form-control {
+        border-color: #4e73df;
+        background-color: #f0f5ff;
+    }
+
+    .file-upload-wrapper::after {
+        content: 'Choose file or drag here';
+        display: block;
+        color: #adb5bd;
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}

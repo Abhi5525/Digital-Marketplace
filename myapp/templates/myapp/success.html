@@ -1,0 +1,10 @@
+{% extends 'myapp/base.html' %}
+
+
+{% block body %}
+
+<div class="grid place-items-center h-screen">
+<h1 class = "font-bold text-6xl">Payment Successful</h1>
+    <a class = "bg-green-500 font-bold text-white px-4 py-2 " href="{{ 'order.product.file.url' }}" download>Click here to Download</a>
+</div>
+{% endblock %}

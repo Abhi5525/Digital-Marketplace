@@ -1,0 +1,27 @@
+{% extends 'myapp/base.html' %}
+{% block body %}
+<div class="flex flex-col justify-center items-center min-h-screen">
+    <h1 class = "text-lg"> Are you Sure you want to delete the product?</h1>
+    <form action="{% url 'deleteproduct' product.id %}" method="POST">
+        {% csrf_token%}
+        <div class="flex m-5">
+            <div class="bg-red-500  m-2 p-2">
+
+                <button class="" type="submit">Delete</button>
+            </div>
+    </form>
+
+            <div class="bg-green-500 m-2 p-2">
+
+                <a href="{% url 'index' %}">
+
+                    Cancel
+                </a>
+            </div>
+
+
+        </div>
+
+
+</div>
+{% endblock %}

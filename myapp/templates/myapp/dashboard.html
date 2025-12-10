@@ -1,0 +1,42 @@
+{% extends 'myapp/base.html' %}
+
+{% block body %}
+  <div class="flex justify-between">
+    <h1 class="mt-10 ml-20 font-bold text-xl">My Products</h1>
+    <div class="mr-20 mt-10">
+      <a class="bg-green-500 text-white px-2 py-2" href="{% url 'create_new_product' %} ">Create Product</a>
+    </div>
+  </div>
+  <div class="products-container p-10 m-5">
+    {% for product in products %}
+      <div class="flex m-5 p-2 justify-between shadow-lg">
+        <div class="flex w-1/4 items-center group">
+
+          <div class="relative">
+          <img src="{{ product.file.url }}" alt="{{ product.name }}" class="w-20 h-20 object-cover" />
+
+            <div class="opacity-0 group-hover:opacity-100 duration-300 absolute inset-0 flex justify-center items-center bg-white bg-opacity-75 font-semibold"><a href="{% url 'editproduct' product.id %}">Edit Product</a></div>
+          </div>
+          <div class="ml-5 group-hover:opacity-0 transition-opacity duration-300">
+            <div>{{ product.name }}</div>
+            <div>${{ product.price }}</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-2xl">$200</div>
+          <div class="text">total earnings</div>
+        </div>
+
+        <div>
+          <div class="text-2xl">20</div>
+          <div class="text">total orders</div>
+        </div>
+
+        <div>
+          <div class="text-2xl">4.8</div>
+          <div class="text">rating</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

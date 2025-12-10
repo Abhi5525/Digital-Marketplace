@@ -1,0 +1,37 @@
+{% extends 'myapp/base.html' %}
+
+
+{% block body %}
+
+    <!-- <h1>This is index page</h1> -->
+    <div class="container flex">
+        {% for product in products %}
+        <div class="product shadow-lg m-10 p-5 rounded-lg w-1/5">
+            <div class="product-image" style="width:200px; height:150px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                <img src="{{ product.file.url }}" alt="{{ product.name }}"
+                    style="width:100%; height:100%; object-fit:cover;" class="product-image">
+            </div>
+            <div class="p-5">
+                <div class="font-bold">
+                    {{ product.name }}
+                </div>
+
+
+                <div class="text-gray-700 h-10" >
+
+                    {{ product.description }}
+                </div>
+                <div class="text-green-700 font-bold">
+                    Price: RS.{{ product.price }}
+                </div>
+                <div class="mt-5">
+                    <a class="bg-green-500 px-5 py-2 text-white" href="{% url 'details' product.id %}">View Details</a>
+                </div>
+            </div>
+        </div>
+
+    {% endfor %}
+
+    </div>
+
+{% endblock %}

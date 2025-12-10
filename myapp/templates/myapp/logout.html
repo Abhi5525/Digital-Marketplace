@@ -1,0 +1,14 @@
+{% extends  'myapp/base.html' %}
+
+{% block body %}
+<div class="flex flex-col justify-center items-center min-h-screen">
+<h1>Do you want to logout?</h1>
+<form action="{% url 'logout' %}" method = "post">
+<button class = "bg-red-500 px-4 py-2 text-white">Logout</button>
+
+
+</form>
+     
+</div>
+<a class = "bg-green-500 px-4 py-2 text-white"href="{% url 'login'%}">Login</a>
+{% endblock %}
